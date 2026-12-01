@@ -22,11 +22,11 @@ const ATTENDANCE_NAMES = {
   2: ['شایگان شاهدحقیقی', 'حسین کیادلیری', 'جواد تجری', 'شریف خاکشورنیا', 'امین حسن پور', 'علی پور اسد', 'مسعود محمدی', 'مجتبی ابویی', 'مجید اسماعیل نژاد', 'احمد توکلی', 'نیما فتاحی', 'محسن علی یاری', 'هادی فعال', 'محمد رضا زنجانیان', 'آرین معصومی', 'محمدجواد دهقانیان'],
 };
 const RESERVED_SESSIONS = [
-  { hall: 'سالن ورزشی بوستان چیتگر تهران', date: '۱۷ آبان ۱۴۰۵', time: '۱۸ تا ۱۹:۳۰', status: 'برگزار شده', image: 'Reserved/1/c861UriM3xSDCufpVnUmXzI1nn6kOGYT474bbNVA.jpg' },
-  { hall: 'سالن ورزشی بوستان چیتگر تهران', date: '۳۰ آبان ۱۴۰۵', time: '۱۸ تا ۱۹:۳۰', status: 'برگزار شده', image: 'Reserved/2/c861UriM3xSDCufpVnUmXzI1nn6kOGYT474bbNVA.jpg' },
-  { hall: 'سالن ورزشی قائم (چیتگر)', date: '۷ آذر ۱۴۰۵', time: '۱۷ تا ۱۸:۳۰', status: 'برگزار شده', image: 'Reserved/3/7LVqzyrSLNad5tSiuPhpxZpzpfHktuyMy4zN3gCB.jpg' },
-  { hall: 'سالن چند منظوره سلیمی جهرمی تهران', date: '۱۵ آذر ۱۴۰۵', time: '۱۸:۳۰ تا ۲۰', status: 'برگزار خواهد شد', image: 'Reserved/4/img-7420-8bf6a464.jpg' },
-  { hall: 'سالن چند منظوره سلیمی جهرمی تهران', url: 'https://asansports.com/مجموعه-های-ورزشی/سالن-چند-منظوره-سلیمی-جهرمی-تهران~nmy7mn', date: '۲۲ آذر ۱۴۰۵', time: '۱۸:۳۰ تا ۲۰', status: 'برگزار خواهد شد', image: 'Reserved/4/img-7420-8bf6a464.jpg' },
+  { number: 1, hall: 'سالن ورزشی بوستان چیتگر تهران', date: '۱۷ آبان ۱۴۰۵', time: '۱۸ تا ۱۹:۳۰', status: 'برگزار شده', image: 'Reserved/1/c861UriM3xSDCufpVnUmXzI1nn6kOGYT474bbNVA.jpg' },
+  { number: 2, hall: 'سالن ورزشی بوستان چیتگر تهران', date: '۳۰ آبان ۱۴۰۵', time: '۱۸ تا ۱۹:۳۰', status: 'برگزار شده', image: 'Reserved/2/c861UriM3xSDCufpVnUmXzI1nn6kOGYT474bbNVA.jpg' },
+  { number: 3, hall: 'سالن ورزشی قائم (چیتگر)', date: '۷ آذر ۱۴۰۵', time: '۱۷ تا ۱۸:۳۰', status: 'برگزار شده', image: 'Reserved/3/7LVqzyrSLNad5tSiuPhpxZpzpfHktuyMy4zN3gCB.jpg' },
+  { number: 4, hall: 'سالن چند منظوره سلیمی جهرمی تهران', date: '۱۵ آذر ۱۴۰۵', time: '۱۸:۳۰ تا ۲۰', status: 'برگزار خواهد شد', image: 'Reserved/4/img-7420-8bf6a464.jpg' },
+  { number: 5, hall: 'سالن چند منظوره سلیمی جهرمی تهران', url: 'https://asansports.com/مجموعه-های-ورزشی/سالن-چند-منظوره-سلیمی-جهرمی-تهران~nmy7mn', date: '۲۲ آذر ۱۴۰۵', time: '۱۸:۳۰ تا ۲۰', status: 'برگزار خواهد شد', image: 'Reserved/4/img-7420-8bf6a464.jpg' },
 ];
 const DEFAULT_NEWS = [
   { id: 'hossein-zidane-tactics', title: 'حسین کیادلیری در حال مرور تاکتیک با زیدان', body: 'بعد از دریبل زیدانی ناموفق، آقا حسین تصمیم گرفت دوباره تاکتیک‌ها را با زیدان مرور کند؛ او احتمالاً این هفته یکی از غایبان بزرگ خواهد بود!', images: ['news/hoszid.png'] },
@@ -118,6 +118,14 @@ const UPDATED_PLAYER_RANKS = Object.fromEntries(
 const $ = (sel, root = document) => root.querySelector(sel);
 const faDigits = '۰۱۲۳۴۵۶۷۸۹';
 const fa = (n) => String(n).replace(/\d/g, (d) => faDigits[Number(d)]);
+const jalaliMonths = { 'فروردین':1, 'اردیبهشت':2, 'خرداد':3, 'تیر':4, 'مرداد':5, 'شهریور':6, 'مهر':7, 'آبان':8, 'آذر':9, 'دی':10, 'بهمن':11, 'اسفند':12 };
+function jalaliDateKey(date) {
+  const latin = String(date).replace(/[۰-۹٠-٩]/g, (digit) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit) >= 0 ? '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit) : '٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+  const match = latin.match(/(\d{1,2})\s+([^\s]+)\s+(\d{4})/);
+  if (!match || !jalaliMonths[match[2]]) return 0;
+  return Number(match[3]) * 10000 + jalaliMonths[match[2]] * 100 + Number(match[1]);
+}
+const newestFirst = (items) => [...items].sort((a, b) => jalaliDateKey(b.date) - jalaliDateKey(a.date));
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const byId = (id) => PLAYERS.find((p) => p.id === id);
@@ -826,12 +834,13 @@ async function applySuggestedRank(playerId, level) {
 }
 
 function renderReserved() {
-  els.reservedGrid.innerHTML = RESERVED_SESSIONS.map((session, index) => `
+  const orderedSessions = newestFirst(RESERVED_SESSIONS);
+  els.reservedGrid.innerHTML = orderedSessions.map((session) => `
     <article class="reserved-card ${session.status === 'برگزار خواهد شد' ? 'is-upcoming' : ''}">
-      <div class="reserved-photo"><img src="${esc(session.image)}" alt="${esc(session.hall)}" loading="lazy" /><span class="session-number">سانس ${fa(index + 1)}</span></div>
+      <div class="reserved-photo"><img src="${esc(session.image)}" alt="${esc(session.hall)}" loading="lazy" /><span class="session-number">سانس ${fa(session.number)}</span></div>
       <div class="reserved-info"><span class="session-status ${session.status === 'برگزار خواهد شد' ? 'upcoming' : 'completed'}"><i></i>${esc(session.status)}</span><h2>${session.url ? `<a href="${esc(session.url)}" target="_blank" rel="noopener noreferrer">${esc(session.hall)}</a>` : esc(session.hall)}</h2><p>📅 ${esc(session.date)}</p><p>🕒 ${esc(session.time)}</p></div>
     </article>`).join('');
-  const next = RESERVED_SESSIONS.find((session) => session.status === 'برگزار خواهد شد');
+  const next = RESERVED_SESSIONS.filter((session) => session.status === 'برگزار خواهد شد').sort((a, b) => jalaliDateKey(a.date) - jalaliDateKey(b.date))[0];
   els.hubNextSession.innerHTML = `<span class="next-session-icon">✦</span><span><small>سانس آتی:</small><strong>${esc(next.hall)}</strong></span><span class="next-session-date">📅 ${esc(next.date)} · 🕒 ${esc(next.time)}</span>`;
 }
 
@@ -908,7 +917,7 @@ function deleteNewsItem(id) {
 }
 
 function renderGallery() {
-  els.gallerySessions.innerHTML = GALLERY_SESSIONS.map((session) => `
+  els.gallerySessions.innerHTML = newestFirst(GALLERY_SESSIONS).map((session) => `
     <section class="gallery-session">
       <header class="gallery-session-head"><div><span class="eyebrow">سانس ${fa(session.number)}</span><h2>${esc(session.hall)}</h2><p>${esc(session.date)}</p></div><span class="gallery-count">${fa(session.media.length)} فایل</span></header>
       <div class="media-grid">${session.media.map(([kind, file, thumb]) => {
