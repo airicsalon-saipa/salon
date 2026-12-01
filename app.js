@@ -24,14 +24,15 @@ const ATTENDANCE_NAMES = {
 const RESERVED_SESSIONS = [
   { hall: 'سالن ورزشی بوستان چیتگر تهران', date: '۱۷ آبان ۱۴۰۵', time: '۱۸ تا ۱۹:۳۰', status: 'برگزار شده', image: 'Reserved/1/c861UriM3xSDCufpVnUmXzI1nn6kOGYT474bbNVA.jpg' },
   { hall: 'سالن ورزشی بوستان چیتگر تهران', date: '۳۰ آبان ۱۴۰۵', time: '۱۸ تا ۱۹:۳۰', status: 'برگزار شده', image: 'Reserved/2/c861UriM3xSDCufpVnUmXzI1nn6kOGYT474bbNVA.jpg' },
-  { hall: 'سالن ورزشی قائم (چیتگر)', date: '۷ آذر ۱۴۰۵', time: '۱۷ تا ۱۸:۳۰', status: 'برگزار خواهد شد', image: 'Reserved/3/7LVqzyrSLNad5tSiuPhpxZpzpfHktuyMy4zN3gCB.jpg' },
+  { hall: 'سالن ورزشی قائم (چیتگر)', date: '۷ آذر ۱۴۰۵', time: '۱۷ تا ۱۸:۳۰', status: 'برگزار شده', image: 'Reserved/3/7LVqzyrSLNad5tSiuPhpxZpzpfHktuyMy4zN3gCB.jpg' },
   { hall: 'سالن چند منظوره سلیمی جهرمی تهران', date: '۱۵ آذر ۱۴۰۵', time: '۱۸:۳۰ تا ۲۰', status: 'برگزار خواهد شد', image: 'Reserved/4/img-7420-8bf6a464.jpg' },
+  { hall: 'سالن چند منظوره سلیمی جهرمی تهران', url: 'https://asansports.com/مجموعه-های-ورزشی/سالن-چند-منظوره-سلیمی-جهرمی-تهران~nmy7mn', date: '۲۲ آذر ۱۴۰۵', time: '۱۸:۳۰ تا ۲۰', status: 'برگزار خواهد شد', image: 'Reserved/4/img-7420-8bf6a464.jpg' },
 ];
 const DEFAULT_NEWS = [
   { id: 'hossein-zidane-tactics', title: 'حسین کیادلیری در حال مرور تاکتیک با زیدان', body: 'بعد از دریبل زیدانی ناموفق، آقا حسین تصمیم گرفت دوباره تاکتیک‌ها را با زیدان مرور کند؛ او احتمالاً این هفته یکی از غایبان بزرگ خواهد بود!', images: ['news/hoszid.png'] },
   { id: 'omid-comeback-week-1', title: 'بازگشت شکوهمند', body: 'امید شهمیرزادی این هفته به میادین برمی‌گردد؛ بازگشتی که همه منتظرش بودیم!', images: ['news/omid.png'] },
   { id: 'injuries-week-1', title: 'غایبین این هفته', body: 'علی پور اسد از ناحیهٔ کشالهٔ ران مصدوم شد. جواد از ناحیهٔ انگشت کوچک مصدوم شد.', images: ['news/javad.png'] },
-  { id: 'upcoming-07', title: 'سانس آتی فوتسال', body: '۷ آذر ۱۴۰۵ در سالن ورزشی قائم (چیتگر)؛ منتظر یک بازی پرهیجان باشید.' },
+  { id: 'upcoming-07', title: 'سانس سوم برگزار شد', body: 'سانس سوم فوتسال در سالن ورزشی قائم (چیتگر) برگزار شد. عکس‌ها و ویدئوهای این بازی به آلبوم اضافه شدند.' },
   { id: 'upcoming-15', title: 'اطلاعیه سانس بعدی', body: 'سانس بعدی در ۱۵ آذر ۱۴۰۵ در سالن چندمنظوره سلیمی جهرمی تهران برگزار می‌شود.' },
 ];
 const GALLERY_SESSIONS = [
@@ -43,6 +44,16 @@ const GALLERY_SESSIONS = [
     ['photo', '20261121_180554.jpg', 'images/gallery/s02-p01.webp'], ['photo', '20261121_180602.jpg', 'images/gallery/s02-p02.webp'], ['photo', '20261121_180709(0).jpg', 'images/gallery/s02-p03.webp'], ['photo', 'fun.png', 'images/gallery/s02-p04.webp'],
     ['video', '20261121_162301_1.mp4', 'images/gallery/s02-v01.webp'], ['video', '20261121_181202.mp4', 'images/gallery/s02-v02.webp'], ['video', '20261121_181653.mp4', 'images/gallery/s02-v03.webp'],
     ['video', '20261121_181712.mp4', 'images/gallery/s02-v04.webp'], ['video', '20261121_181736.mp4', 'images/gallery/s02-v05.webp'], ['video', 'VID_20261122_075921_378.mp4', 'images/gallery/s02-v06.webp'],
+  ] },
+  { hall: 'سالن ورزشی قائم (چیتگر)', date: '۷ آذر ۱۴۰۵', number: 3, media: [
+    ['photo', 'main.jpg', 'images/gallery/s03-01.webp'], ['photo', '1-خواب جواد.jpg', 'images/gallery/s03-02.webp'], ['video', '2-فعالینیو.mp4', 'images/gallery/s03-03.webp'],
+    ['photo', '3-sad majid.png', 'images/gallery/s03-04.webp'], ['video', '4-واکنش محسن.mp4', 'images/gallery/s03-05.webp'], ['video', '5-پنالتی-آرین.mp4', 'images/gallery/s03-06.webp'],
+    ['video', '6-گل جواد.mp4', 'images/gallery/s03-07.webp'], ['video', '6-مسعود.mp4', 'images/gallery/s03-08.webp'], ['video', '7-شریف3.mp4', 'images/gallery/s03-09.webp'],
+    ['video', '8-شریف رونالدو.mp4', 'images/gallery/s03-10.webp'], ['video', '9-سر رونالدو.mp4', 'images/gallery/s03-11.webp'], ['video', '10-فوق واکنش مجتبی.mp4', 'images/gallery/s03-12.webp'],
+    ['video', '10-موج مکزیکی.mp4', 'images/gallery/s03-13.webp'], ['video', '11-پاس محمدرضا.mp4', 'images/gallery/s03-14.webp'], ['video', '11-مجتبی فوق واکنش2.mp4', 'images/gallery/s03-15.webp'],
+    ['video', '12-مصدومیت شریف.mp4', 'images/gallery/s03-16.webp'], ['photo', '20261128_171052.jpg', 'images/gallery/s03-17.webp'], ['photo', '20261128_171053.jpg', 'images/gallery/s03-18.webp'],
+    ['photo', '20261128_171055.jpg', 'images/gallery/s03-19.webp'], ['photo', '20261128_175840.jpg', 'images/gallery/s03-20.webp'], ['photo', '20261128_175841.jpg', 'images/gallery/s03-21.webp'],
+    ['video', '20261128_181112-web.mp4', 'images/gallery/s03-22.webp'],
   ] },
 ];
 
@@ -74,8 +85,7 @@ function saveNewsItems(items) {
 
 /* ------------------------- tags ------------------------------ */
 const KEEPERS = {
-  complete: { rank: 2, label: 'دروازه‌بان کامل', short: 'کامل', icon: '🧤' },
-  potential: { rank: 1, label: 'دروازه‌بان بالقوه', short: 'بالقوه', icon: '🧤' },
+  goalkeeper: { rank: 1, label: 'دروازه‌بان', short: 'دروازه‌بان', icon: '🧤' },
 };
 const LEVELS = {
   A: { weight: 5, label: 'رتبه A', short: 'A' },
@@ -84,7 +94,9 @@ const LEVELS = {
   D: { weight: 2, label: 'رتبه D', short: 'D' },
   E: { weight: 1, label: 'رتبه E', short: 'E' },
 };
-const KEEPER_VALUES = [null, 'potential', 'complete'];
+const KEEPER_VALUES = [null, 'goalkeeper'];
+const KEEPER_TAG_SCHEMA_VERSION = 1;
+const PLAYER_RANK_TAGS_VERSION = 2;
 const LEVEL_VALUES = ['A', 'B', 'C', 'D', 'E'];
 const PROFILE_AXES = [
   { key: 'power', label: 'قدرت' },
@@ -95,6 +107,12 @@ const PROFILE_AXES = [
   { key: 'iq', label: 'هوش بازی' },
 ];
 const RANK_BASE_SCORE = { A: 88, B: 78, C: 68, D: 58, E: 48 };
+// Cutoffs are the midpoints between rank base scores, so each score maps to its nearest rank.
+const rankForOverallScore = (score) => (score >= 83 ? 'A' : score >= 73 ? 'B' : score >= 63 ? 'C' : score >= 53 ? 'D' : 'E');
+const UPDATED_PLAYER_RANKS = Object.fromEntries(
+  PLAYERS.filter((player) => Number.isFinite(player.overallScore))
+    .map((player) => [player.id, rankForOverallScore(player.overallScore)]),
+);
 
 /* --------------------------- helpers ------------------------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -132,7 +150,9 @@ function defaultTags() {
   for (const p of PLAYERS) {
     tags[p.id] = {
       keeper: KEEPER_VALUES.includes(p.keeper) ? p.keeper : null,
-      level: LEVEL_VALUES.includes(p.level) ? p.level : 'C',
+      level: Number.isFinite(p.overallScore)
+        ? rankForOverallScore(p.overallScore)
+        : LEVEL_VALUES.includes(p.level) ? p.level : 'C',
     };
   }
   return tags;
@@ -140,14 +160,17 @@ function defaultTags() {
 
 const tagOf = (pid) => state.tags[pid] || { keeper: null, level: 'C' };
 const keeperRank = (pid) => (tagOf(pid).keeper ? KEEPERS[tagOf(pid).keeper].rank : 0);
-const levelWeight = (pid) => (LEVELS[tagOf(pid).level] ? LEVELS[tagOf(pid).level].weight : LEVELS.C.weight);
-const averageLevelScore = (ids) => {
+const playerScore = (pid) => {
+  const score = byId(pid)?.overallScore;
+  return Number.isFinite(score) ? score : (RANK_BASE_SCORE[tagOf(pid).level] || RANK_BASE_SCORE.C);
+};
+const averagePlayerScore = (ids) => {
   const players = ids.filter((id) => id != null);
   return players.length
-    ? players.reduce((sum, id) => sum + levelWeight(id), 0) / players.length
+    ? players.reduce((sum, id) => sum + playerScore(id), 0) / players.length
     : 0;
 };
-const formatLevelAverage = (score) => fa(score.toFixed(1));
+const formatPlayerScore = (score) => fa(score.toFixed(1));
 
 /* ---------------------------- state -------------------------- */
 function defaultState() {
@@ -158,6 +181,8 @@ function defaultState() {
     captains: [null, null],
     assignments: {}, // pid -> team index (only non-captains)
     tags: defaultTags(),
+    keeperTagVersion: KEEPER_TAG_SCHEMA_VERSION,
+    playerRankTagsVersion: PLAYER_RANK_TAGS_VERSION,
     selected: null,
   };
 }
@@ -183,8 +208,8 @@ const isAssigned = (pid) => Object.prototype.hasOwnProperty.call(state.assignmen
 /* ------------------------- persistence ----------------------- */
 function save() {
   try {
-    const { step, present, teamCount, captains, assignments, tags } = state;
-    localStorage.setItem(STORE_KEY, JSON.stringify({ step, present, teamCount, captains, assignments, tags }));
+    const { step, present, teamCount, captains, assignments, tags, keeperTagVersion, playerRankTagsVersion } = state;
+    localStorage.setItem(STORE_KEY, JSON.stringify({ step, present, teamCount, captains, assignments, tags, keeperTagVersion, playerRankTagsVersion }));
   } catch (_) {
     /* storage may be unavailable (private mode / file permissions) */
   }
@@ -202,6 +227,8 @@ function load() {
   try {
     const s = JSON.parse(raw);
     if (!s || typeof s !== 'object') return;
+    const legacyKeeperTags = !Number.isInteger(s.keeperTagVersion) || s.keeperTagVersion < KEEPER_TAG_SCHEMA_VERSION;
+    const legacyPlayerRankTags = !Number.isInteger(s.playerRankTagsVersion) || s.playerRankTagsVersion < PLAYER_RANK_TAGS_VERSION;
 
     const validIds = new Set(ALL_IDS);
     let present = Array.isArray(s.present)
@@ -241,8 +268,10 @@ function load() {
         const pid = Number(key);
         if (!validIds.has(pid) || !value || typeof value !== 'object') continue;
         tags[pid] = {
-          keeper: KEEPER_VALUES.includes(value.keeper) ? value.keeper : null,
-          level: LEVEL_VALUES.includes(value.level) ? value.level : tags[pid].level,
+          keeper: !legacyKeeperTags && KEEPER_VALUES.includes(value.keeper) ? value.keeper : tags[pid].keeper,
+          level: legacyPlayerRankTags && UPDATED_PLAYER_RANKS[pid]
+            ? UPDATED_PLAYER_RANKS[pid]
+            : LEVEL_VALUES.includes(value.level) ? value.level : tags[pid].level,
         };
       }
     }
@@ -251,7 +280,17 @@ function load() {
     if (present.length < minPresentFor(teamCount)) step = 'players';
     else if (step === 'board' && !allCaptainsChosen(captains, teamCount)) step = 'captains';
 
-    state = { step, present, teamCount, captains, assignments, tags, selected: null };
+    state = {
+      step,
+      present,
+      teamCount,
+      captains,
+      assignments,
+      tags,
+      keeperTagVersion: KEEPER_TAG_SCHEMA_VERSION,
+      playerRankTagsVersion: PLAYER_RANK_TAGS_VERSION,
+      selected: null,
+    };
   } catch (_) {
     /* corrupt state — start fresh */
   }
@@ -397,8 +436,8 @@ function autoPickCaptains({ replace = false } = {}) {
   const taken = new Set(slots.filter((id) => id != null));
   const pool = state.present
     .filter((id) => !taken.has(id))
-    .map((id) => ({ id, w: levelWeight(id), k: keeperRank(id), r: Math.random() }))
-    .sort((a, b) => b.w - a.w || b.k - a.k || a.r - b.r);
+    .map((id) => ({ id, score: playerScore(id), k: keeperRank(id), r: Math.random() }))
+    .sort((a, b) => b.score - a.score || b.k - a.k || a.r - b.r);
 
   for (let i = 0; i < slots.length && pool.length; i += 1) {
     if (slots[i] == null) slots[i] = pool.shift().id;
@@ -466,7 +505,7 @@ function smartArrange() {
 
   function add(team, pid) {
     team.ids.push(pid);
-    team.score += levelWeight(pid);
+    team.score += playerScore(pid);
     team.keeper = Math.max(team.keeper, keeperRank(pid));
     placed.add(pid);
   }
@@ -474,11 +513,11 @@ function smartArrange() {
   function chooseBalancedTeam(pool, item) {
     const projected = pool.map((team) => ({
       team,
-      average: (team.score + item.level) / (team.ids.length + 1),
+      average: (team.score + item.score) / (team.ids.length + 1),
     }));
     const bestAverage = Math.min(...projected.map((candidate) => candidate.average));
-    // Randomly choose among near-equal options so repeated drafts feel fresh while staying balanced.
-    const nearBest = projected.filter((candidate) => candidate.average <= bestAverage + 0.45);
+    // Scores are on a 0–100 scale; 4.5 points keeps the previous near-tie range.
+    const nearBest = projected.filter((candidate) => candidate.average <= bestAverage + 4.5);
     return shuffled(nearBest)[0].team;
   }
 
@@ -486,12 +525,12 @@ function smartArrange() {
 
   const candidates = state.present
     .filter((id) => !placed.has(id))
-    .map((id) => ({ id, level: levelWeight(id), keeper: keeperRank(id), r: Math.random() }));
+    .map((id) => ({ id, score: playerScore(id), keeper: keeperRank(id), r: Math.random() }));
 
   function assignKeeperGroup(rank, isEligible) {
     const group = candidates
       .filter((c) => c.keeper === rank && !placed.has(c.id))
-      .sort((a, b) => b.level - a.level || a.r - b.r);
+      .sort((a, b) => b.score - a.score || a.r - b.r);
 
     for (const item of group) {
       if (placed.has(item.id)) continue;
@@ -503,14 +542,13 @@ function smartArrange() {
     }
   }
 
-  // اول دروازه‌بان‌های کامل، بعد بالقوه‌ها؛ هر تیم قبل از هر چیز یک دروازه‌بان می‌گیرد.
-  assignKeeperGroup(2, (team) => team.keeper < 2);
+  // دروازه‌بان‌ها بین تیم‌های فاقد دروازه‌بان پخش می‌شوند.
   assignKeeperGroup(1, (team) => team.keeper === 0);
 
   // بقیهٔ بازیکن‌ها از قوی‌ترین به ضعیف‌ترین پخش می‌شوند؛ تساوی‌های نزدیک تصادفی‌اند.
   const rest = candidates
     .filter((c) => !placed.has(c.id))
-    .sort((a, b) => b.level - a.level || b.keeper - a.keeper || a.r - b.r);
+    .sort((a, b) => b.score - a.score || b.keeper - a.keeper || a.r - b.r);
 
   for (const item of rest) {
     const pool = teams.filter((team) => team.ids.length < targetSizes[team.index]);
@@ -789,9 +827,9 @@ async function applySuggestedRank(playerId, level) {
 
 function renderReserved() {
   els.reservedGrid.innerHTML = RESERVED_SESSIONS.map((session, index) => `
-    <article class="reserved-card ${index > 1 ? 'is-upcoming' : ''}">
+    <article class="reserved-card ${session.status === 'برگزار خواهد شد' ? 'is-upcoming' : ''}">
       <div class="reserved-photo"><img src="${esc(session.image)}" alt="${esc(session.hall)}" loading="lazy" /><span class="session-number">سانس ${fa(index + 1)}</span></div>
-      <div class="reserved-info"><span class="session-status ${index > 1 ? 'upcoming' : 'completed'}"><i></i>${esc(session.status)}</span><h2>${esc(session.hall)}</h2><p>📅 ${esc(session.date)}</p><p>🕒 ${esc(session.time)}</p></div>
+      <div class="reserved-info"><span class="session-status ${session.status === 'برگزار خواهد شد' ? 'upcoming' : 'completed'}"><i></i>${esc(session.status)}</span><h2>${session.url ? `<a href="${esc(session.url)}" target="_blank" rel="noopener noreferrer">${esc(session.hall)}</a>` : esc(session.hall)}</h2><p>📅 ${esc(session.date)}</p><p>🕒 ${esc(session.time)}</p></div>
     </article>`).join('');
   const next = RESERVED_SESSIONS.find((session) => session.status === 'برگزار خواهد شد');
   els.hubNextSession.innerHTML = `<span class="next-session-icon">✦</span><span><small>سانس آتی:</small><strong>${esc(next.hall)}</strong></span><span class="next-session-date">📅 ${esc(next.date)} · 🕒 ${esc(next.time)}</span>`;
@@ -1061,7 +1099,7 @@ function updatePlayersActions() {
   const needed = minPresentFor(state.teamCount);
   const enough = state.present.length >= needed;
   const counts = presentTagCounts();
-  const keepers = counts.complete + counts.potential;
+  const keepers = counts.goalkeeper;
   const keeperNote =
     keepers < state.teamCount
       ? ` ⚠️ فقط ${fa(keepers)} دروازه‌بان برای ${fa(state.teamCount)} تیم حاضر است.`
@@ -1075,7 +1113,7 @@ function updatePlayersActions() {
 }
 
 function presentTagCounts() {
-  const counts = { complete: 0, potential: 0, A: 0, B: 0, C: 0, D: 0, E: 0 };
+  const counts = { goalkeeper: 0, A: 0, B: 0, C: 0, D: 0, E: 0 };
   for (const id of state.present) {
     const tag = tagOf(id);
     if (tag.keeper) counts[tag.keeper] += 1;
@@ -1087,16 +1125,14 @@ function presentTagCounts() {
 function renderTagsSummary() {
   if (!els.tagsSummary) return;
   const counts = presentTagCounts();
-  const keepers = counts.complete + counts.potential;
+  const keepers = counts.goalkeeper;
   const short = keepers < state.teamCount;
 
   els.tagsSummary.innerHTML = `
     <button type="button" class="tag-stat tag-filter ${playerFilter == null ? 'active' : ''}"
       data-player-filter="all" aria-pressed="${playerFilter == null}" title="نمایش همهٔ بازیکنان">همه <strong>${fa(PLAYERS.length)}</strong></button>
-    <button type="button" class="tag-stat tag-filter keeper-complete ${playerFilter === 'keeper:complete' ? 'active' : ''}"
-      data-player-filter="keeper:complete" aria-pressed="${playerFilter === 'keeper:complete'}" title="فیلتر دروازه‌بان کامل">🧤 کامل <strong>${fa(counts.complete)}</strong></button>
-    <button type="button" class="tag-stat tag-filter keeper-potential ${playerFilter === 'keeper:potential' ? 'active' : ''}"
-      data-player-filter="keeper:potential" aria-pressed="${playerFilter === 'keeper:potential'}" title="فیلتر دروازه‌بان بالقوه">🧤 بالقوه <strong>${fa(counts.potential)}</strong></button>
+    <button type="button" class="tag-stat tag-filter keeper ${playerFilter === 'keeper:goalkeeper' ? 'active' : ''}"
+      data-player-filter="keeper:goalkeeper" aria-pressed="${playerFilter === 'keeper:goalkeeper'}" title="فیلتر دروازه‌بان‌ها">🧤 دروازه‌بان <strong>${fa(counts.goalkeeper)}</strong></button>
     ${Object.keys(LEVELS).map((rank) => `<button type="button" class="tag-stat tag-filter level-${rank.toLowerCase()} ${playerFilter === `rank:${rank}` ? 'active' : ''}"
       data-player-filter="rank:${rank}" aria-pressed="${playerFilter === `rank:${rank}`}" title="نمایش بازیکنان رتبهٔ ${rank}">رتبه ${rank} <strong>${fa(counts[rank])}</strong></button>`).join('')}
     ${short ? `<span class="tag-stat tag-warn">⚠️ ${fa(keepers)} دروازه‌بان برای ${fa(state.teamCount)} تیم کافی نیست</span>` : ''}`;
@@ -1117,8 +1153,7 @@ function setPlayerFilter(filter) {
 }
 
 function profileStatsForPlayer(pid) {
-  const player = byId(pid);
-  const base = RANK_BASE_SCORE[tagOf(pid).level] || RANK_BASE_SCORE.C;
+  const base = playerScore(pid);
   return PROFILE_AXES.map((axis, index) => {
     const seed = Math.sin(pid * 127.1 + index * 311.7) * 43758.5453;
     const variation = Math.round((seed - Math.floor(seed)) * 17) - 8;
@@ -1175,7 +1210,12 @@ function showPlayerProfile(pid, anchor, pinned = false) {
   const player = byId(pid);
   if (!player || !els.playerProfile || !els.playerProfileContent) return;
   const stats = profileStatsForPlayer(pid);
-  const overall = Math.round(stats.reduce((sum, stat) => sum + stat.value, 0) / stats.length);
+  const overall = Number.isFinite(player.overallScore)
+    ? player.overallScore.toFixed(1)
+    : String(Math.round(stats.reduce((sum, stat) => sum + stat.value, 0) / stats.length));
+  const profileNote = Number.isFinite(player.overallScore)
+    ? `امتیاز ثبت‌شده در جدول رتبه‌بندی: ${fa(overall)} از ۱۰۰.`
+    : 'امتیازها تخمینی و بر پایهٔ رتبهٔ فعلی بازیکن هستند.';
   const tag = tagOf(pid);
   const keeper = tag.keeper ? `<span class="profile-keeper">🧤 ${KEEPERS[tag.keeper].short}</span>` : '';
 
@@ -1193,7 +1233,7 @@ function showPlayerProfile(pid, anchor, pinned = false) {
       <div class="profile-badges"><span class="profile-rank rank-${tag.level.toLowerCase()}">رتبه ${tag.level}</span>${keeper}<span class="profile-overall">OVR <strong>${fa(overall)}</strong></span></div>
       <div class="profile-chart-wrap">${radarChartHTML(stats, player.name)}</div>
       <div class="profile-stat-list">${stats.map((stat) => `<span><small>${stat.label}</small><b>${fa(stat.value)}</b></span>`).join('')}</div>
-      <p class="profile-note">امتیازها تخمینی و بر پایهٔ رتبهٔ فعلی بازیکن هستند.</p>
+      <p class="profile-note">${profileNote}</p>
     </div>`;
 
   profilePinned = pinned;
@@ -1238,11 +1278,15 @@ function closeAnimeLightbox() {
 
 function tagChipsHTML(pid) {
   const tag = tagOf(pid);
+  const player = byId(pid);
   const keeper = tag.keeper
     ? `<span class="tag-pill keeper-${tag.keeper}">🧤 ${KEEPERS[tag.keeper].short}</span>`
     : '';
   const level = `<span class="tag-pill level-${tag.level.toLowerCase()}">${LEVELS[tag.level].label}</span>`;
-  return keeper + level;
+  const score = Number.isFinite(player?.overallScore)
+    ? `<span class="tag-pill player-score">امتیاز ${fa(player.overallScore.toFixed(1))}</span>`
+    : '';
+  return keeper + level + score;
 }
 
 function renderPlayers() {
@@ -1301,6 +1345,8 @@ function tagSummaryText(pid) {
   const parts = [];
   if (tag.keeper) parts.push(KEEPERS[tag.keeper].label);
   parts.push(LEVELS[tag.level].label);
+  const player = byId(pid);
+  if (Number.isFinite(player?.overallScore)) parts.push(`امتیاز ${fa(player.overallScore.toFixed(1))} از ۱۰۰`);
   return parts.join(' · ');
 }
 
@@ -1337,11 +1383,15 @@ function renderCaptains() {
 
 function miniTagsHTML(pid) {
   const tag = tagOf(pid);
+  const player = byId(pid);
   const keeper = tag.keeper
     ? `<span class="mini-keeper ${tag.keeper}" title="${KEEPERS[tag.keeper].label}" aria-label="${KEEPERS[tag.keeper].label}">🧤</span>`
     : '';
   const level = `<span class="level-dot ${tag.level.toLowerCase()}" title="${LEVELS[tag.level].label}" aria-label="${LEVELS[tag.level].label}"></span>`;
-  return `<span class="mini-tags">${keeper}${level}</span>`;
+  const score = Number.isFinite(player?.overallScore)
+    ? `<span class="mini-score" title="امتیاز ثبت‌شده از ۱۰۰">${fa(player.overallScore.toFixed(1))}</span>`
+    : '';
+  return `<span class="mini-tags">${keeper}${level}${score}</span>`;
 }
 
 function teamHTML(capId, i) {
@@ -1353,14 +1403,11 @@ function teamHTML(capId, i) {
     .filter(Boolean);
   const total = members.length + (captain ? 1 : 0);
   const allIds = [capId, ...members.map((m) => m.id)].filter((id) => id != null);
-  const score = averageLevelScore(allIds);
+  const score = averagePlayerScore(allIds);
   const teamKeeper = allIds.reduce((max, id) => Math.max(max, keeperRank(id)), 0);
-  const keeperFlag =
-    teamKeeper === 2
-      ? `<span class="keeper-chip complete">🧤 دروازه‌بان کامل</span>`
-      : teamKeeper === 1
-        ? `<span class="keeper-chip potential">🧤 دروازه‌بان بالقوه</span>`
-        : `<span class="keeper-chip missing">⚠️ بدون دروازه‌بان</span>`;
+  const keeperFlag = teamKeeper === 1
+    ? `<span class="keeper-chip keeper">🧤 دروازه‌بان</span>`
+    : `<span class="keeper-chip missing">⚠️ بدون دروازه‌بان</span>`;
   const capKeeper = captain ? tagOf(captain.id).keeper : null;
 
   return `<article class="team" data-drop="team" data-team="${i}"
@@ -1374,7 +1421,7 @@ function teamHTML(capId, i) {
     </header>
     <div class="team-flags">
       ${keeperFlag}
-      <span class="power-chip" title="میانگین امتیاز رتبهٔ بازیکنان، از ۱ تا ۵">⚡ میانگین قدرت ${formatLevelAverage(score)} / ۵</span>
+      <span class="power-chip" title="میانگین امتیاز بازیکنان از ۰ تا ۱۰۰">⚡ میانگین قدرت ${formatPlayerScore(score)} / ۱۰۰</span>
     </div>
     ${
       captain
@@ -1410,7 +1457,7 @@ function teamHTML(capId, i) {
 
 function teamScoreAt(i) {
   const ids = [state.captains[i], ...state.present.filter((id) => state.assignments[id] === i)];
-  return averageLevelScore(ids);
+  return averagePlayerScore(ids);
 }
 
 function renderBoard() {
@@ -1443,8 +1490,8 @@ function renderBoard() {
     <span>${fa(state.present.length)} بازیکن</span>
     <span>${fa(state.teamCount)} تیم</span>
     <span>${fa(poolPlayers.length)} بدون تیم</span>
-    <span title="میانگین امتیاز رتبهٔ بازیکنان هر تیم، از ۱ تا ۵">⚡ میانگین قدرت: ${scores
-      .map((score, i) => `<b style="color:${teamColor(i)}">${formatLevelAverage(score)}</b>`)
+    <span title="میانگین امتیاز بازیکنان هر تیم از ۰ تا ۱۰۰">⚡ میانگین قدرت: ${scores
+      .map((score, i) => `<b style="color:${teamColor(i)}">${formatPlayerScore(score)}</b>/۱۰۰`)
       .join(' / ')}</span>`;
 
   const selectedPlayer = state.selected != null ? byId(state.selected) : null;
@@ -1515,6 +1562,16 @@ function renderTagEditor() {
 
   const tag = tagOf(pid);
   const isPresent = state.present.includes(pid);
+  const hasTableScore = Number.isFinite(p.overallScore);
+  const rankExplanation = hasTableScore
+    ? 'امتیاز عددی ثبت‌شده برای توازن یارکشی استفاده می‌شود؛ رتبهٔ A تا E برای نمایش و فیلتر است.'
+    : 'رتبه‌ها از A (بالاترین) تا E (پایین‌ترین) برای متوازن‌کردن تیم‌ها استفاده می‌شوند.';
+  const rankHints = hasTableScore
+    ? { A: 'رتبهٔ نمایشی', B: 'رتبهٔ نمایشی', C: 'رتبهٔ نمایشی', D: 'رتبهٔ نمایشی', E: 'رتبهٔ نمایشی' }
+    : { A: '۵ امتیاز', B: '۴ امتیاز', C: '۳ امتیاز', D: '۲ امتیاز', E: '۱ امتیاز' };
+  const draftNote = hasTableScore
+    ? 'امتیاز عددی جدول در یارکشی بعدی اثر می‌گذارد.'
+    : 'تغییر رتبه روی یارکشی هوشمند بعدی اثر می‌گذارد.';
 
   els.modalGrid.innerHTML = `<div class="tag-editor">
     <section class="tag-group">
@@ -1524,26 +1581,25 @@ function renderTagEditor() {
       </div>
       <div class="tag-options" role="group" aria-label="نقش دروازه‌بان">
         ${tagOptionHTML('keeper', 'none', 'بدون نقش', 'بازیکن میدانی', tag.keeper == null)}
-        ${tagOptionHTML('keeper', 'potential', 'بالقوه', 'دروازه‌بان ذخیره', tag.keeper === 'potential')}
-        ${tagOptionHTML('keeper', 'complete', 'کامل', 'دروازه‌بان اصلی', tag.keeper === 'complete')}
+        ${tagOptionHTML('keeper', 'goalkeeper', 'دروازه‌بان', 'دروازه‌بان تیم', tag.keeper === 'goalkeeper')}
       </div>
     </section>
     <section class="tag-group">
       <div class="tag-group-head">
         <h4>رتبهٔ بازیکن</h4>
-        <p>رتبه‌ها از A (بالاترین) تا E (پایین‌ترین) برای متوازن‌کردن تیم‌ها استفاده می‌شوند.</p>
+        <p>${rankExplanation}</p>
       </div>
       <div class="tag-options rank-options" role="group" aria-label="رتبهٔ بازیکن از A تا E">
-        ${tagOptionHTML('level', 'A', 'رتبه A', '۵ امتیاز', tag.level === 'A')}
-        ${tagOptionHTML('level', 'B', 'رتبه B', '۴ امتیاز', tag.level === 'B')}
-        ${tagOptionHTML('level', 'C', 'رتبه C', '۳ امتیاز', tag.level === 'C')}
-        ${tagOptionHTML('level', 'D', 'رتبه D', '۲ امتیاز', tag.level === 'D')}
-        ${tagOptionHTML('level', 'E', 'رتبه E', '۱ امتیاز', tag.level === 'E')}
+        ${tagOptionHTML('level', 'A', 'رتبه A', rankHints.A, tag.level === 'A')}
+        ${tagOptionHTML('level', 'B', 'رتبه B', rankHints.B, tag.level === 'B')}
+        ${tagOptionHTML('level', 'C', 'رتبه C', rankHints.C, tag.level === 'C')}
+        ${tagOptionHTML('level', 'D', 'رتبه D', rankHints.D, tag.level === 'D')}
+        ${tagOptionHTML('level', 'E', 'رتبه E', rankHints.E, tag.level === 'E')}
       </div>
     </section>
     <p class="tag-note">${
       isPresent ? 'این بازیکن در بازی حاضر است.' : 'این بازیکن فعلاً از بازی کنار گذاشته شده است.'
-    } تغییرات روی یارکشی هوشمند بعدی اثر می‌گذارد.</p>
+    } ${draftNote}</p>
   </div>`;
 }
 
