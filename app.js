@@ -29,9 +29,11 @@ const RESERVED_SESSIONS = [
   { number: 5, hall: 'سالن چند منظوره سلیمی جهرمی تهران', url: 'https://asansports.com/مجموعه-های-ورزشی/سالن-چند-منظوره-سلیمی-جهرمی-تهران~nmy7mn', date: '۲۲ آذر ۱۴۰۵', time: '۱۸:۳۰ تا ۲۰', status: 'برگزار خواهد شد', image: 'Reserved/4/img-7420-8bf6a464.jpg' },
 ];
 const DEFAULT_NEWS = [
+  { id: 'press-hossein-session-4', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'کنفرانس مطبوعاتی؛ حسین', body: 'حسین با ناراحتی به حواشی طنزآمیز سفرش واکنش نشان داد: «می‌گویند به‌جای رفتن پیش زیدان، پیش ادن هازارد رفتم، کلی غذا خوردم و اضافه‌وزن آوردم!»', images: ['news/session-4/press-hossein.png'] },
+  { id: 'press-arian-session-4', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'کنفرانس مطبوعاتی؛ آرین', body: 'آرین گفت: «خیلی ناراحتم؛ حالا که شریف هم‌تیمی من است، دیگر نمی‌توانم با خطا متوقفش کنم!»', images: ['news/session-4/press-arian.png'] },
+  { id: 'press-amin-session-4', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'کنفرانس مطبوعاتی؛ امین', body: 'امین گفت: «بهتر است همهٔ بازیکنان بیشتر از دست‌هایشان استفاده کنند؛ استفاده از دست بازی را جذاب‌تر می‌کند. تعجب می‌کنم چرا وسط بازی بیشتر از دست‌ها استفاده نمی‌کنیم!»', images: ['news/session-4/press-amin.png'] },
+  { id: 'keeper-return-session-4', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'رقابتی جذاب در بازگشت گلرها', body: 'بازگشت گلرهای محبوب مجید و جواد؛ رقابتی حساس در انتظار دروازه است.', images: ['news/session-4/keeper-poster.png'] },
   { id: 'upcoming-15', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'سانس جدید فوتسال', body: 'سانس بعدی یکشنبه ۱۵ آذر، ساعت ۱۸:۳۰ تا ۲۰ برگزار می‌شود.', images: ['news/session-4/next-session.jpg'] },
-  { id: 'keeper-return-session-4', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'رقابتی جذاب در بازگشت گلرها', body: 'بازگشت گلرهای محبوب مجید و جواد؛ رقابتی حساس در انتظار دروازه است.', images: ['news/session-4/keeper-poster.png', 'news/session-4/keeper-p09.webp', 'news/session-4/keeper-p16.webp'] },
-  { id: 'press-conference-session-4', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'کنفرانس مطبوعاتی؛ سه بازیکن، سه دیدگاه', body: 'امین: بهتر است همهٔ بازیکنان بیشتر از دست‌هایشان استفاده کنند؛ استفاده از دست بازی را جذاب‌تر می‌کند. او تعجب می‌کند چرا وسط بازی کمتر از دست‌ها استفاده می‌شود.\n\nآرین: «خیلی ناراحتم؛ حالا که شریف هم‌تیمی من است، دیگر نمی‌توانم با خطا متوقفش کنم!»\n\nحسین با خنده به شایعات طنزآمیز سفرش واکنش نشان داد: «می‌گویند به‌جای رفتن پیش زیدان، پیش ادن هازارد رفتم، کلی غذا خوردم و با اضافه‌وزن برگشتم!»', images: ['news/session-4/press-amin.png', 'news/session-4/press-arian.png', 'news/session-4/press-hossein.png', 'news/session-4/zidane.jpg', 'news/session-4/hazard.jpg'] },
   { id: 'hossein-zidane-tactics', section: 'session-3', sectionTitle: 'اخبار سانس سوم · سالن ورزشی قائم چیتگر · ۷ آذر', title: 'حسین کیادلیری در حال مرور تاکتیک با زیدان', body: 'بعد از دریبل زیدانی ناموفق، آقا حسین تصمیم گرفت دوباره تاکتیک‌ها را با زیدان مرور کند؛ او احتمالاً این هفته یکی از غایبان بزرگ خواهد بود!', images: ['news/hoszid.png'] },
   { id: 'omid-comeback-week-1', section: 'session-3', sectionTitle: 'اخبار سانس سوم · سالن ورزشی قائم چیتگر · ۷ آذر', title: 'بازگشت شکوهمند', body: 'امید شهمیرزادی این هفته به میادین برمی‌گردد؛ بازگشتی که همه منتظرش بودیم!', images: ['news/omid.png'] },
   { id: 'injuries-week-1', section: 'session-3', sectionTitle: 'اخبار سانس سوم · سالن ورزشی قائم چیتگر · ۷ آذر', title: 'غایبین این هفته', body: 'علی پور اسد از ناحیهٔ کشالهٔ ران مصدوم شد. جواد از ناحیهٔ انگشت کوچک مصدوم شد.', images: ['news/javad.png'] },
@@ -76,7 +78,8 @@ function readNewsItems() {
     const items = JSON.parse(stored);
     const saved = Array.isArray(items) ? items.filter((item) => item && typeof item.id === 'string' && typeof item.title === 'string' && typeof item.body === 'string') : [];
     const defaultIds = new Set(DEFAULT_NEWS.map((item) => item.id));
-    return [...DEFAULT_NEWS, ...saved.filter((item) => !defaultIds.has(item.id))];
+    const removedDefaultIds = new Set(['press-conference-session-4']);
+    return [...DEFAULT_NEWS, ...saved.filter((item) => !defaultIds.has(item.id) && !removedDefaultIds.has(item.id))];
   } catch (_) { return [...DEFAULT_NEWS]; }
 }
 
