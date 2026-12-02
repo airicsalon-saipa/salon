@@ -29,11 +29,13 @@ const RESERVED_SESSIONS = [
   { number: 5, hall: 'سالن چند منظوره سلیمی جهرمی تهران', url: 'https://asansports.com/مجموعه-های-ورزشی/سالن-چند-منظوره-سلیمی-جهرمی-تهران~nmy7mn', date: '۲۲ آذر ۱۴۰۵', time: '۱۸:۳۰ تا ۲۰', status: 'برگزار خواهد شد', image: 'Reserved/4/img-7420-8bf6a464.jpg' },
 ];
 const DEFAULT_NEWS = [
-  { id: 'hossein-zidane-tactics', title: 'حسین کیادلیری در حال مرور تاکتیک با زیدان', body: 'بعد از دریبل زیدانی ناموفق، آقا حسین تصمیم گرفت دوباره تاکتیک‌ها را با زیدان مرور کند؛ او احتمالاً این هفته یکی از غایبان بزرگ خواهد بود!', images: ['news/hoszid.png'] },
-  { id: 'omid-comeback-week-1', title: 'بازگشت شکوهمند', body: 'امید شهمیرزادی این هفته به میادین برمی‌گردد؛ بازگشتی که همه منتظرش بودیم!', images: ['news/omid.png'] },
-  { id: 'injuries-week-1', title: 'غایبین این هفته', body: 'علی پور اسد از ناحیهٔ کشالهٔ ران مصدوم شد. جواد از ناحیهٔ انگشت کوچک مصدوم شد.', images: ['news/javad.png'] },
-  { id: 'upcoming-07', title: 'سانس سوم برگزار شد', body: 'سانس سوم فوتسال در سالن ورزشی قائم (چیتگر) برگزار شد. عکس‌ها و ویدئوهای این بازی به آلبوم اضافه شدند.' },
-  { id: 'upcoming-15', title: 'اطلاعیه سانس بعدی', body: 'سانس بعدی در ۱۵ آذر ۱۴۰۵ در سالن چندمنظوره سلیمی جهرمی تهران برگزار می‌شود.' },
+  { id: 'upcoming-15', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'سانس جدید فوتسال', body: 'سانس بعدی یکشنبه ۱۵ آذر، ساعت ۱۸:۳۰ تا ۲۰ برگزار می‌شود.', images: ['news/session-4/next-session.jpg'] },
+  { id: 'keeper-return-session-4', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'رقابتی جذاب در بازگشت گلرها', body: 'بازگشت گلرهای محبوب مجید و جواد؛ رقابتی حساس در انتظار دروازه است.', images: ['news/session-4/keeper-poster.png', 'news/session-4/keeper-p09.webp', 'news/session-4/keeper-p16.webp'] },
+  { id: 'press-conference-session-4', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'کنفرانس مطبوعاتی؛ سه بازیکن، سه دیدگاه', body: 'امین: بهتر است همهٔ بازیکنان بیشتر از دست‌هایشان استفاده کنند؛ استفاده از دست بازی را جذاب‌تر می‌کند. او تعجب می‌کند چرا وسط بازی کمتر از دست‌ها استفاده می‌شود.\n\nآرین: «خیلی ناراحتم؛ حالا که شریف هم‌تیمی من است، دیگر نمی‌توانم با خطا متوقفش کنم!»\n\nحسین با خنده به شایعات طنزآمیز سفرش واکنش نشان داد: «می‌گویند به‌جای رفتن پیش زیدان، پیش ادن هازارد رفتم، کلی غذا خوردم و با اضافه‌وزن برگشتم!»', images: ['news/session-4/press-amin.png', 'news/session-4/press-arian.png', 'news/session-4/press-hossein.png', 'news/session-4/zidane.jpg', 'news/session-4/hazard.jpg'] },
+  { id: 'hossein-zidane-tactics', section: 'session-3', sectionTitle: 'اخبار سانس سوم · سالن ورزشی قائم چیتگر · ۷ آذر', title: 'حسین کیادلیری در حال مرور تاکتیک با زیدان', body: 'بعد از دریبل زیدانی ناموفق، آقا حسین تصمیم گرفت دوباره تاکتیک‌ها را با زیدان مرور کند؛ او احتمالاً این هفته یکی از غایبان بزرگ خواهد بود!', images: ['news/hoszid.png'] },
+  { id: 'omid-comeback-week-1', section: 'session-3', sectionTitle: 'اخبار سانس سوم · سالن ورزشی قائم چیتگر · ۷ آذر', title: 'بازگشت شکوهمند', body: 'امید شهمیرزادی این هفته به میادین برمی‌گردد؛ بازگشتی که همه منتظرش بودیم!', images: ['news/omid.png'] },
+  { id: 'injuries-week-1', section: 'session-3', sectionTitle: 'اخبار سانس سوم · سالن ورزشی قائم چیتگر · ۷ آذر', title: 'غایبین این هفته', body: 'علی پور اسد از ناحیهٔ کشالهٔ ران مصدوم شد. جواد از ناحیهٔ انگشت کوچک مصدوم شد.', images: ['news/javad.png'] },
+  { id: 'upcoming-07', section: 'session-3', sectionTitle: 'اخبار سانس سوم · سالن ورزشی قائم چیتگر · ۷ آذر', title: 'سانس سوم برگزار شد', body: 'سانس سوم فوتسال در سالن ورزشی قائم (چیتگر) برگزار شد. عکس‌ها و ویدئوهای این بازی به آلبوم اضافه شدند.' },
 ];
 const GALLERY_SESSIONS = [
   { hall: 'سالن ورزشی بوستان چیتگر تهران', date: '۱۷ آبان ۱۴۰۵', number: 1, media: [
@@ -880,7 +882,13 @@ async function submitSessionRsvp(sessionNumber) {
 function showTickerNews() {
   const items = readNewsItems();
   const visibleItems = items.length ? items : [{ title:'اطلاعیه', body:'هنوز اطلاعیه‌ای ثبت نشده است.' }];
-  const cards = visibleItems.map((item) => `<article class="news-ticker-item"><small>${esc(item.title)}</small><strong>${esc(item.body)}</strong>${item.images?.length ? `<div class="news-ticker-photos">${item.images.map((image, imageIndex) => `<button class="news-photo-button" type="button" data-open-media="${esc(image)}" data-kind="image" data-caption="${esc(`${item.title} · تصویر ${fa(imageIndex + 1)}`)}" aria-label="بزرگ‌نمایی تصویر خبر ${esc(item.title)}"><img src="${esc(image)}" alt="" loading="lazy" /></button>`).join('')}</div>` : ''}</article>`).join('');
+  const cards = visibleItems.map((item, index) => {
+    const section = item.section || 'other';
+    const heading = index === 0 || section !== (visibleItems[index - 1].section || 'other')
+      ? `<div class="news-ticker-section"><span></span><strong>${esc(item.sectionTitle || 'اخبار و اطلاعیه‌های دیگر')}</strong><span></span></div>`
+      : '';
+    return `${heading}<article class="news-ticker-item"><small>${esc(item.title)}</small><strong>${esc(item.body)}</strong>${item.images?.length ? `<div class="news-ticker-photos">${item.images.map((image, imageIndex) => `<button class="news-photo-button" type="button" data-open-media="${esc(image)}" data-kind="image" data-caption="${esc(`${item.title} · تصویر ${fa(imageIndex + 1)}`)}" aria-label="بزرگ‌نمایی تصویر خبر ${esc(item.title)}"><img src="${esc(image)}" alt="" loading="lazy" /></button>`).join('')}</div>` : ''}</article>`;
+  }).join('');
   els.newsTickerList.innerHTML = cards + (visibleItems.length > 1 ? cards : '');
   els.newsTickerList.classList.toggle('is-moving', visibleItems.length > 1);
 }
@@ -888,8 +896,18 @@ function showTickerNews() {
 function renderNews() {
   const items = readNewsItems();
   els.newsCount.textContent = `${fa(items.length)} اطلاعیه`;
-  els.newsList.innerHTML = items.length ? items.map((item, index) => `
-    <article class="news-card"><span class="news-card-index">${fa(index + 1)}</span><div class="news-card-content"><strong>${esc(item.title)}</strong><p>${esc(item.body)}</p>${item.images?.length ? `<div class="news-card-photos">${item.images.map((image, imageIndex) => `<button class="news-photo-button" type="button" data-open-media="${esc(image)}" data-kind="image" data-caption="${esc(`${item.title} · تصویر ${fa(imageIndex + 1)}`)}" aria-label="بزرگ‌نمایی تصویر خبر ${esc(item.title)}"><img src="${esc(image)}" alt="تصویر ${fa(imageIndex + 1)} خبر ${esc(item.title)}" loading="lazy" /></button>`).join('')}</div>` : ''}${item.createdAt ? `<small>${esc(new Date(item.createdAt).toLocaleDateString('fa-IR'))}</small>` : '<small>اطلاعیهٔ تیم</small>'}</div></article>`).join('') : '<div class="rating-empty"><span>📣</span><strong>اطلاعیه‌ای ثبت نشده</strong></div>';
+  const groups = [];
+  for (const item of items) {
+    const section = item.section || 'other';
+    let group = groups[groups.length - 1];
+    if (!group || group.section !== section) {
+      group = { section, title: item.sectionTitle || 'اخبار و اطلاعیه‌های دیگر', items: [] };
+      groups.push(group);
+    }
+    group.items.push(item);
+  }
+  els.newsList.innerHTML = groups.length ? groups.map((group) => `<section class="news-section-group"><div class="news-section-divider"><span></span><h2>${esc(group.title)}</h2><span></span></div>${group.items.map((item, index) => `
+    <article class="news-card"><span class="news-card-index">${fa(index + 1)}</span><div class="news-card-content"><strong>${esc(item.title)}</strong><p>${esc(item.body)}</p>${item.images?.length ? `<div class="news-card-photos">${item.images.map((image, imageIndex) => `<button class="news-photo-button" type="button" data-open-media="${esc(image)}" data-kind="image" data-caption="${esc(`${item.title} · تصویر ${fa(imageIndex + 1)}`)}" aria-label="بزرگ‌نمایی تصویر خبر ${esc(item.title)}"><img src="${esc(image)}" alt="تصویر ${fa(imageIndex + 1)} خبر ${esc(item.title)}" loading="lazy" /></button>`).join('')}</div>` : ''}${item.createdAt ? `<small>${esc(new Date(item.createdAt).toLocaleDateString('fa-IR'))}</small>` : '<small>اطلاعیهٔ تیم</small>'}</div></article>`).join('')}</section>`).join('') : '<div class="rating-empty"><span>📣</span><strong>اطلاعیه‌ای ثبت نشده</strong></div>';
   showTickerNews(newsTickerIndex);
 }
 
