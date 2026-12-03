@@ -2310,7 +2310,7 @@ body.media-viewer-open { overflow:hidden; }
 @keyframes news-pulse { 50% { opacity:.4; box-shadow:0 0 3px rgba(206,114,255,.4); } }
 .news-ticker-window { flex:1; min-width:0; overflow:hidden; }
 .news-ticker-list { display:grid; gap:10px; }
-.news-ticker-list.is-moving { animation:news-scroll-up 20s linear infinite; }
+.news-ticker-list.is-moving { animation:news-scroll-up 60s linear infinite; }
 .news-ticker-window:hover .news-ticker-list { animation-play-state:paused; }
 .news-ticker-item { display:grid; gap:4px; padding:10px 11px; border:1px solid rgba(255,255,255,.08); border-radius:12px; background:rgba(255,255,255,.035); }
 .news-ticker-item small { color:#d4a1f0; font-size:.68rem; font-weight:800; }
