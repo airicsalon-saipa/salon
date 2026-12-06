@@ -52,6 +52,7 @@ const GALLERY_SESSIONS = [
     ['photo', '20261121_180554.jpg', 'images/gallery/s02-p01.webp'], ['photo', '20261121_180602.jpg', 'images/gallery/s02-p02.webp'], ['photo', '20261121_180709(0).jpg', 'images/gallery/s02-p03.webp'], ['photo', 'fun.png', 'images/gallery/s02-p04.webp'],
     ['video', '20261121_162301_1.mp4', 'images/gallery/s02-v01.webp'], ['video', '20261121_181202.mp4', 'images/gallery/s02-v02.webp'], ['video', '20261121_181653.mp4', 'images/gallery/s02-v03.webp'],
     ['video', '20261121_181712.mp4', 'images/gallery/s02-v04.webp'], ['video', '20261121_181736.mp4', 'images/gallery/s02-v05.webp'], ['video', 'VID_20261122_075921_378.mp4', 'images/gallery/s02-v06.webp'],
+    ['video', 'Goal2.mp4', 'images/gallery/s02-goal2.svg'],
   ] },
   { hall: 'سالن ورزشی قائم (چیتگر)', date: '۷ آذر ۱۴۰۵', number: 3, media: [
     ['photo', 'main.jpg', 'images/gallery/s03-01.webp'], ['photo', '1-خواب جواد.jpg', 'images/gallery/s03-02.webp'], ['video', '2-فعالینیو.mp4', 'images/gallery/s03-03.webp'],

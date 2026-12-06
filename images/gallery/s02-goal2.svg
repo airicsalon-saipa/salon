@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="گل دوم، سانس دوم">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#15132d"/><stop offset="1" stop-color="#080c16"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#a855f7" stop-opacity=".5"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ball" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cfd2da"/></linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <ellipse cx="480" cy="340" rx="430" ry="250" fill="url(#glow)"/>
+  <path d="M75 455V180h810v275M75 245h810M480 180v275M75 455h810" fill="none" stroke="#d6b3ff" stroke-opacity=".62" stroke-width="5"/>
+  <path d="M105 455V210h750v245M105 270h750M480 210v245" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="2"/>
+  <path d="M278 455V330a202 202 0 0 1 404 0v125" fill="none" stroke="#a855f7" stroke-width="5" stroke-dasharray="12 10" opacity=".8"/>
+  <circle cx="550" cy="386" r="44" fill="url(#ball)" stroke="#fff" stroke-width="3"/>
+  <path d="m550 358 18 13-7 22h-22l-7-22zm-18 13-16 5m52-5 16 5m-45 12-10 18m33-18 10 18" fill="none" stroke="#303044" stroke-width="4" stroke-linecap="round"/>
+  <rect x="54" y="46" width="224" height="66" rx="22" fill="#17112b" stroke="#bc75ff" stroke-opacity=".7" stroke-width="2"/>
+  <text x="166" y="89" text-anchor="middle" fill="#f3e8ff" font-family="Arial,sans-serif" font-size="27" font-weight="700">GOAL 2 · SANSE 2</text>
+  <text x="480" y="505" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="22" opacity=".72">SAIPA FUTSAL · MATCH HIGHLIGHT</text>
+</svg>
