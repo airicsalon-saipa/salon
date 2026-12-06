@@ -2343,7 +2343,12 @@ body.media-viewer-open { overflow:hidden; }
 .news-card-content p { margin:3px 0 6px; color:#aeb1c1; font-size:.79rem; white-space:pre-line; line-height:1.9; }
 .news-card-content small { color:#85899b; font-size:.66rem; }
 .news-card-photos img { width:min(260px,100%); aspect-ratio:4/3; display:block; object-fit:cover; border:1px solid rgba(205,132,255,.22); }
-.news-photo-button:hover { box-shadow:0 0 0 2px rgba(205,132,255,.55),0 8px 24px rgba(0,0,0,.28); }
+.news-video-button { position:relative; display:block; max-width:520px; margin-top:8px; padding:0; overflow:hidden; border:1px solid rgba(205,132,255,.3); border-radius:12px; background:#11101e; cursor:pointer; }
+.news-video-button img { width:min(520px,100%); aspect-ratio:16/9; display:block; object-fit:cover; }
+.news-video-button>span { position:absolute; top:50%; left:50%; display:grid; place-items:center; width:54px; height:54px; transform:translate(-50%,-50%); border:1px solid rgba(255,255,255,.65); border-radius:50%; color:#fff; background:rgba(25,12,40,.72); font-size:1.25rem; }
+.news-video-button.is-compact { width:54px; height:54px; margin-top:8px; border-radius:10px; }
+.news-video-button.is-compact img { width:54px; height:54px; aspect-ratio:auto; }
+.news-video-button.is-compact>span { width:26px; height:26px; font-size:.68rem; }.news-photo-button:hover { box-shadow:0 0 0 2px rgba(205,132,255,.55),0 8px 24px rgba(0,0,0,.28); }
 .news-delete { flex:0 0 32px; width:32px; height:32px; border:1px solid rgba(255,255,255,.08); border-radius:10px; color:#ac9db6; background:rgba(255,255,255,.035); cursor:pointer; }
 .news-delete:hover { color:#ff9ca8; border-color:rgba(255,115,135,.3); background:rgba(255,115,135,.08); }
 .rating-notice { display:flex; align-items:flex-start; gap:11px; margin:0 0 18px; padding:13px 16px; border:1px solid rgba(192,91,255,.2); border-radius:15px; color:#cfc0df; background:rgba(168,85,247,.07); }

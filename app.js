@@ -29,6 +29,7 @@ const RESERVED_SESSIONS = [
   { number: 5, hall: 'سالن چند منظوره سلیمی جهرمی تهران', url: 'https://asansports.com/مجموعه-های-ورزشی/سالن-چند-منظوره-سلیمی-جهرمی-تهران~nmy7mn', date: '۲۲ آذر ۱۴۰۵', time: '۱۸:۳۰ تا ۲۰', status: 'برگزار خواهد شد', image: 'Reserved/4/img-7420-8bf6a464.jpg' },
 ];
 const DEFAULT_NEWS = [
+  { id: 'pregame-session-3-video', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'پیش بازی سانس سوم', body: 'ویدئوی پیش‌بازی سانس سوم را تماشا کنید.', video: 'news/session-4/Sobasa.mp4', poster: 'news/session-4/pregame-poster.svg' },
   { id: 'girls-session-4', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'خبر ویژه؛ ماجرای سانس بانوان و تکواندوکارها', body: 'پیش از شروع سانس قبل، نوبت سانس بانوان بود و بچه‌ها اعتراضات زیادی داشتند و از بیرون سالن اعتراض می‌کردند: «بیایید بیرون، نوبت سانس ماست!» اما وقتی معلوم شد بانوان حاضر در سالن تکواندوکارند، همه ترسیدند و اعتراض‌ها ناگهان خاموش شد!', images: ['news/session-4/girls-session-4.png'] },
   { id: 'omid-interview-session-4', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'امید: دو زانو به زانو، سه ساق!', body: 'امید گفت: «به نظرم سانس قبلی خیلی خوب بود؛ دو تا زانو به زانو زدم، سه تا ساق... ایشالله هفتهٔ بعد رباط صلیبی نصف بچه‌ها رو نابود می‌کنم!»', images: ['news/session-4/omid-session-4.png'] },
   { id: 'shahayan-app-session-4', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'شایگان از اپلیکیشن یارکشی راضی است', body: 'شایگان می‌گوید: «این اپلیکیشن عالی کار می‌کنه؛ همهٔ یارهای خوب رو برای من می‌کشه و من خیلی از این نرم‌افزار راضیم!»', images: ['news/session-4/shahayan-session-4.png'] },
@@ -887,6 +888,12 @@ async function submitSessionRsvp(sessionNumber) {
   } catch (error) { toast(error.message); }
 }
 
+function renderNewsVideo(item, compact = false) {
+  if (!item.video) return '';
+  const title = item.title || 'خبر';
+  const poster = item.poster || '';
+  return '<button class="news-video-button' + (compact ? ' is-compact' : '') + '" type="button" data-open-media="' + esc(item.video) + '" data-kind="video" data-caption="' + esc(title + ' · ویدئو') + '" aria-label="پخش ویدئو خبر ' + esc(title) + '"><img src="' + esc(poster) + '" alt="کاور ویدئوی ' + esc(title) + '" loading="lazy" /><span aria-hidden="true">▶</span></button>';
+}
 function showTickerNews() {
   const items = readNewsItems();
   const visibleItems = items.length ? items : [{ title:'اطلاعیه', body:'هنوز اطلاعیه‌ای ثبت نشده است.' }];
@@ -895,7 +902,7 @@ function showTickerNews() {
     const heading = index === 0 || section !== (visibleItems[index - 1].section || 'other')
       ? `<div class="news-ticker-section"><span></span><strong>${esc(item.sectionTitle || 'اخبار و اطلاعیه‌های دیگر')}</strong><span></span></div>`
       : '';
-    return `${heading}<article class="news-ticker-item"><small>${esc(item.title)}</small><strong>${esc(item.body)}</strong>${item.images?.length ? `<div class="news-ticker-photos">${item.images.map((image, imageIndex) => `<button class="news-photo-button" type="button" data-open-media="${esc(image)}" data-kind="image" data-caption="${esc(`${item.title} · تصویر ${fa(imageIndex + 1)}`)}" aria-label="بزرگ‌نمایی تصویر خبر ${esc(item.title)}"><img src="${esc(image)}" alt="" loading="lazy" /></button>`).join('')}</div>` : ''}</article>`;
+    return `${heading}<article class="news-ticker-item"><small>${esc(item.title)}</small><strong>${esc(item.body)}</strong>${item.images?.length ? `<div class="news-ticker-photos">${item.images.map((image, imageIndex) => `<button class="news-photo-button" type="button" data-open-media="${esc(image)}" data-kind="image" data-caption="${esc(`${item.title} · تصویر ${fa(imageIndex + 1)}`)}" aria-label="بزرگ‌نمایی تصویر خبر ${esc(item.title)}"><img src="${esc(image)}" alt="" loading="lazy" /></button>`).join('')}</div>` : ''}${renderNewsVideo(item, true)}</article>`;
   }).join('');
   els.newsTickerList.innerHTML = cards + (visibleItems.length > 1 ? cards : '');
   els.newsTickerList.classList.toggle('is-moving', visibleItems.length > 1);
@@ -915,7 +922,7 @@ function renderNews() {
     group.items.push(item);
   }
   els.newsList.innerHTML = groups.length ? groups.map((group) => `<section class="news-section-group"><div class="news-section-divider"><span></span><h2>${esc(group.title)}</h2><span></span></div>${group.items.map((item, index) => `
-    <article class="news-card"><span class="news-card-index">${fa(index + 1)}</span><div class="news-card-content"><strong>${esc(item.title)}</strong><p>${esc(item.body)}</p>${item.images?.length ? `<div class="news-card-photos">${item.images.map((image, imageIndex) => `<button class="news-photo-button" type="button" data-open-media="${esc(image)}" data-kind="image" data-caption="${esc(`${item.title} · تصویر ${fa(imageIndex + 1)}`)}" aria-label="بزرگ‌نمایی تصویر خبر ${esc(item.title)}"><img src="${esc(image)}" alt="تصویر ${fa(imageIndex + 1)} خبر ${esc(item.title)}" loading="lazy" /></button>`).join('')}</div>` : ''}${item.createdAt ? `<small>${esc(new Date(item.createdAt).toLocaleDateString('fa-IR'))}</small>` : '<small>اطلاعیهٔ تیم</small>'}</div></article>`).join('')}</section>`).join('') : '<div class="rating-empty"><span>📣</span><strong>اطلاعیه‌ای ثبت نشده</strong></div>';
+    <article class="news-card"><span class="news-card-index">${fa(index + 1)}</span><div class="news-card-content"><strong>${esc(item.title)}</strong><p>${esc(item.body)}</p>${item.images?.length ? `<div class="news-card-photos">${item.images.map((image, imageIndex) => `<button class="news-photo-button" type="button" data-open-media="${esc(image)}" data-kind="image" data-caption="${esc(`${item.title} · تصویر ${fa(imageIndex + 1)}`)}" aria-label="بزرگ‌نمایی تصویر خبر ${esc(item.title)}"><img src="${esc(image)}" alt="تصویر ${fa(imageIndex + 1)} خبر ${esc(item.title)}" loading="lazy" /></button>`).join('')}</div>` : ''}${renderNewsVideo(item)}${item.createdAt ? `<small>${esc(new Date(item.createdAt).toLocaleDateString('fa-IR'))}</small>` : '<small>اطلاعیهٔ تیم</small>'}</div></article>`).join('')}</section>`).join('') : '<div class="rating-empty"><span>📣</span><strong>اطلاعیه‌ای ثبت نشده</strong></div>';
   showTickerNews(newsTickerIndex);
 }
 
