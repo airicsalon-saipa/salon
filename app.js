@@ -25,8 +25,8 @@ const RESERVED_SESSIONS = [
   { number: 1, hall: 'سالن ورزشی بوستان چیتگر تهران', date: '۱۷ آبان ۱۴۰۵', time: '۱۸ تا ۱۹:۳۰', status: 'برگزار شده', image: 'Reserved/1/c861UriM3xSDCufpVnUmXzI1nn6kOGYT474bbNVA.jpg' },
   { number: 2, hall: 'سالن ورزشی بوستان چیتگر تهران', date: '۳۰ آبان ۱۴۰۵', time: '۱۸ تا ۱۹:۳۰', status: 'برگزار شده', image: 'Reserved/2/c861UriM3xSDCufpVnUmXzI1nn6kOGYT474bbNVA.jpg' },
   { number: 3, hall: 'سالن ورزشی قائم (چیتگر)', date: '۷ آذر ۱۴۰۵', time: '۱۷ تا ۱۸:۳۰', status: 'برگزار شده', image: 'Reserved/3/7LVqzyrSLNad5tSiuPhpxZpzpfHktuyMy4zN3gCB.jpg' },
-  { number: 4, hall: 'سالن چند منظوره سلیمی جهرمی تهران', date: '۱۵ آذر ۱۴۰۵', time: '۱۸:۳۰ تا ۲۰', status: 'برگزار خواهد شد', image: 'Reserved/4/img-7420-8bf6a464.jpg' },
-  { number: 5, hall: 'سالن چند منظوره سلیمی جهرمی تهران', url: 'https://asansports.com/مجموعه-های-ورزشی/سالن-چند-منظوره-سلیمی-جهرمی-تهران~nmy7mn', date: '۲۲ آذر ۱۴۰۵', time: '۱۸:۳۰ تا ۲۰', status: 'برگزار خواهد شد', image: 'Reserved/4/img-7420-8bf6a464.jpg' },
+  { number: 4, hall: 'سالن چند منظوره سلیمی جهرمی تهران', date: '۱۵ آذر ۱۴۰۵', time: '۱۸:۳۰ تا ۲۰', status: 'برگزار شده', image: 'Reserved/4/img-7420-8bf6a464.jpg' },
+  { number: 5, hall: 'سالن چند منظوره شهدای دانش تهران', date: '۲۳ آذر ۱۴۰۵', time: '۱۸:۳۰ تا ۲۰', status: 'برگزار خواهد شد', image: 'Reserved/5/main.jpg' },
 ];
 const DEFAULT_NEWS = [
   { id: 'pregame-session-3-video', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'پیش بازی سانس سوم', body: 'ویدئوی پیش‌بازی سانس سوم را تماشا کنید.', video: 'news/session-4/Sobasa.mp4', poster: 'news/session-4/pregame-poster.svg' },
