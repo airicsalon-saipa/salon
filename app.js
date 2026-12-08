@@ -110,9 +110,9 @@ const LEVELS = {
 };
 const KEEPER_VALUES = [null, 'goalkeeper'];
 const KEEPER_TAG_SCHEMA_VERSION = 1;
-const PLAYER_RANK_TAGS_VERSION = 7;
-const ROSTER_TAG_UPDATES_VERSION = 1;
-const GOALKEEPER_POWER_78_IDS = [9, 16, 21, 24];
+const PLAYER_RANK_TAGS_VERSION = 8;
+const ROSTER_TAG_UPDATES_VERSION = 2;
+const GOALKEEPER_POWER_78_IDS = [8, 9, 16, 21, 24];
 const LEVEL_VALUES = ['A', 'B', 'C', 'D', 'E'];
 const PROFILE_AXES = [
   { key: 'power', label: 'قدرت' },

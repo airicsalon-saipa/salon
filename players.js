@@ -21,7 +21,7 @@ const PLAYERS = [
   { id: 5,  name: 'امین حسن پور',        img: 'images/p05.jpg', anime: 'images/anime/p05.webp', keeper: null,        level: 'C', overallScore: 71.3 },
   { id: 6,  name: 'علی پور اسد',         img: 'images/p06.jpg', anime: 'images/anime/p06.webp', keeper: null,        level: 'D', overallScore: 63 },
   { id: 7,  name: 'مسعود محمدی',         img: 'images/p07.jpg', anime: 'images/anime/p07.webp', keeper: null,        level: 'C', overallScore: 71.3 },
-  { id: 8,  name: 'مجتبی ابویی',         img: 'images/p08.jpg', anime: 'images/anime/p08.webp', keeper: null,        level: 'D', overallScore: 63.0 },
+  { id: 8,  name: 'مجتبی ابویی',         img: 'images/p08.jpg', anime: 'images/anime/p08.webp', keeper: 'goalkeeper', level: 'B', overallScore: 78, profileStats: { power: 78 } },
   { id: 9,  name: 'مجید اسماعیل نژاد',   img: 'images/p09.jpg', anime: 'images/anime/p09.webp', keeper: 'goalkeeper', level: 'B', overallScore: 78, profileStats: { power: 78 } },
   { id: 10, name: 'احمد توکلی',          img: 'images/p10.jpg', anime: 'images/anime/p10.webp', keeper: null,        level: 'C', overallScore: 65.5 },
   { id: 11, name: 'نیما فتاحی',          img: 'images/p11.jpg', anime: 'images/anime/p11.webp', keeper: null,        level: 'B', overallScore: 75.5 },
