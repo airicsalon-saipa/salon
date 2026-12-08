@@ -29,7 +29,6 @@ const RESERVED_SESSIONS = [
   { number: 5, hall: 'سالن چند منظوره شهدای دانش تهران', date: '۲۳ آذر ۱۴۰۵', time: '۱۷:۳۰ تا ۱۹', status: 'برگزار خواهد شد', image: 'Reserved/5/main.jpg' },
 ];
 const DEFAULT_NEWS = [
-  { id: 'pregame-session-3-video', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'پیش بازی سانس سوم', body: 'ویدئوی پیش‌بازی سانس سوم را تماشا کنید.', video: 'news/session-4/Sobasa.mp4', poster: 'news/session-4/pregame-poster.svg' },
   { id: 'girls-session-4', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'خبر ویژه؛ ماجرای سانس بانوان و تکواندوکارها', body: 'پیش از شروع سانس قبل، نوبت سانس بانوان بود و بچه‌ها اعتراضات زیادی داشتند و از بیرون سالن اعتراض می‌کردند: «بیایید بیرون، نوبت سانس ماست!» اما وقتی معلوم شد بانوان حاضر در سالن تکواندوکارند، همه ترسیدند و اعتراض‌ها ناگهان خاموش شد!', images: ['news/session-4/girls-session-4.png'] },
   { id: 'omid-interview-session-4', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'امید: دو زانو به زانو، سه ساق!', body: 'امید گفت: «به نظرم سانس قبلی خیلی خوب بود؛ دو تا زانو به زانو زدم، سه تا ساق... ایشالله هفتهٔ بعد رباط صلیبی نصف بچه‌ها رو نابود می‌کنم!»', images: ['news/session-4/omid-session-4.png'] },
   { id: 'shahayan-app-session-4', section: 'session-4', sectionTitle: 'اخبار سانس چهارم · سالن چند منظوره سلیمی جهرمی تهران · ۱۵ آذر', title: 'شایگان از اپلیکیشن یارکشی راضی است', body: 'شایگان می‌گوید: «این اپلیکیشن عالی کار می‌کنه؛ همهٔ یارهای خوب رو برای من می‌کشه و من خیلی از این نرم‌افزار راضیم!»', images: ['news/session-4/shahayan-session-4.png'] },
@@ -65,6 +64,9 @@ const GALLERY_SESSIONS = [
     ['photo', '20261128_171055.jpg', 'images/gallery/s03-19.webp'], ['photo', '20261128_175840.jpg', 'images/gallery/s03-20.webp'], ['photo', '20261128_175841.jpg', 'images/gallery/s03-21.webp'],
     ['video', '20261128_181112-web.mp4', 'images/gallery/s03-22.webp'],
   ] },
+  { hall: 'سالن چند منظوره سلیمی جهرمی تهران', date: '۱۵ آذر ۱۴۰۵', number: 4, media: [
+    ['video', 'Sobasa.mp4', 'images/gallery/s04-pregame.svg'],
+  ] },
 ];
 
 const mediaFile = (session, filename) => `pic%20%26%20vids/${session}/${encodeURIComponent(filename)}`;
@@ -84,7 +86,7 @@ function readNewsItems() {
     const items = JSON.parse(stored);
     const saved = Array.isArray(items) ? items.filter((item) => item && typeof item.id === 'string' && typeof item.title === 'string' && typeof item.body === 'string') : [];
     const defaultIds = new Set(DEFAULT_NEWS.map((item) => item.id));
-    const removedDefaultIds = new Set(['press-conference-session-4']);
+    const removedDefaultIds = new Set(['press-conference-session-4', 'pregame-session-3-video']);
     return [...DEFAULT_NEWS, ...saved.filter((item) => !defaultIds.has(item.id) && !removedDefaultIds.has(item.id))];
   } catch (_) { return [...DEFAULT_NEWS]; }
 }
