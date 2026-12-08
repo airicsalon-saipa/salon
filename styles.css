@@ -2333,6 +2333,11 @@ body.media-viewer-open { overflow:hidden; }
 .news-section-divider h2 { margin:0; color:#e4c2fb; font-size:.88rem; font-weight:800; text-align:center; }
 .rating-links-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 .rating-link-card { padding:22px; border:1px solid rgba(192,91,255,.2); border-radius:20px; background:linear-gradient(145deg,rgba(168,85,247,.09),rgba(255,255,255,.025)); }
+.rating-rank-guide { margin:0 0 18px; padding:18px 20px; border:1px solid rgba(192,91,255,.24); border-radius:18px; background:linear-gradient(120deg,rgba(168,85,247,.13),rgba(255,255,255,.025)); }
+.rating-rank-guide > strong { display:block; margin-bottom:13px; font-size:.94rem; }
+.rating-rank-scale { display:flex; flex-wrap:wrap; gap:9px; }
+.rating-rank-scale span { display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border:1px solid rgba(255,255,255,.09); border-radius:999px; background:rgba(8,10,20,.36); color:var(--muted); font-size:.78rem; }
+.rating-rank-scale b { color:#e7c7ff; font-size:.86rem; }
 .rating-link-card h2 { margin:8px 0; font-size:1.15rem; }
 .rating-link-card p { margin:0 0 18px; color:var(--muted); font-size:.82rem; line-height:1.8; }
 .rating-link-card .btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; }

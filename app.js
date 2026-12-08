@@ -110,7 +110,9 @@ const LEVELS = {
 };
 const KEEPER_VALUES = [null, 'goalkeeper'];
 const KEEPER_TAG_SCHEMA_VERSION = 1;
-const PLAYER_RANK_TAGS_VERSION = 2;
+const PLAYER_RANK_TAGS_VERSION = 6;
+const ROSTER_TAG_UPDATES_VERSION = 1;
+const GOALKEEPER_POWER_78_IDS = [9, 16, 21, 24];
 const LEVEL_VALUES = ['A', 'B', 'C', 'D', 'E'];
 const PROFILE_AXES = [
   { key: 'power', label: 'قدرت' },
@@ -205,6 +207,7 @@ function defaultState() {
     tags: defaultTags(),
     keeperTagVersion: KEEPER_TAG_SCHEMA_VERSION,
     playerRankTagsVersion: PLAYER_RANK_TAGS_VERSION,
+    rosterTagUpdatesVersion: ROSTER_TAG_UPDATES_VERSION,
     selected: null,
   };
 }
@@ -230,8 +233,8 @@ const isAssigned = (pid) => Object.prototype.hasOwnProperty.call(state.assignmen
 /* ------------------------- persistence ----------------------- */
 function save() {
   try {
-    const { step, present, teamCount, captains, assignments, tags, keeperTagVersion, playerRankTagsVersion } = state;
-    localStorage.setItem(STORE_KEY, JSON.stringify({ step, present, teamCount, captains, assignments, tags, keeperTagVersion, playerRankTagsVersion }));
+    const { step, present, teamCount, captains, assignments, tags, keeperTagVersion, playerRankTagsVersion, rosterTagUpdatesVersion } = state;
+    localStorage.setItem(STORE_KEY, JSON.stringify({ step, present, teamCount, captains, assignments, tags, keeperTagVersion, playerRankTagsVersion, rosterTagUpdatesVersion }));
   } catch (_) {
     /* storage may be unavailable (private mode / file permissions) */
   }
@@ -251,6 +254,7 @@ function load() {
     if (!s || typeof s !== 'object') return;
     const legacyKeeperTags = !Number.isInteger(s.keeperTagVersion) || s.keeperTagVersion < KEEPER_TAG_SCHEMA_VERSION;
     const legacyPlayerRankTags = !Number.isInteger(s.playerRankTagsVersion) || s.playerRankTagsVersion < PLAYER_RANK_TAGS_VERSION;
+    const needsRosterTagUpdate = !Number.isInteger(s.rosterTagUpdatesVersion) || s.rosterTagUpdatesVersion < ROSTER_TAG_UPDATES_VERSION;
 
     const validIds = new Set(ALL_IDS);
     let present = Array.isArray(s.present)
@@ -297,6 +301,11 @@ function load() {
         };
       }
     }
+    if (needsRosterTagUpdate) {
+      GOALKEEPER_POWER_78_IDS.forEach((pid) => {
+        tags[pid] = { ...tags[pid], keeper: 'goalkeeper', level: 'B' };
+      });
+    }
 
     let step = ['players', 'captains', 'board'].includes(s.step) ? s.step : 'players';
     if (present.length < minPresentFor(teamCount)) step = 'players';
@@ -311,6 +320,7 @@ function load() {
       tags,
       keeperTagVersion: KEEPER_TAG_SCHEMA_VERSION,
       playerRankTagsVersion: PLAYER_RANK_TAGS_VERSION,
+      rosterTagUpdatesVersion: ROSTER_TAG_UPDATES_VERSION,
       selected: null,
     };
   } catch (_) {
@@ -1199,7 +1209,10 @@ function setPlayerFilter(filter) {
 
 function profileStatsForPlayer(pid) {
   const base = playerScore(pid);
+  const player = byId(pid);
   return PROFILE_AXES.map((axis, index) => {
+    const fixedValue = player?.profileStats?.[axis.key];
+    if (Number.isFinite(fixedValue)) return { ...axis, value: fixedValue };
     const seed = Math.sin(pid * 127.1 + index * 311.7) * 43758.5453;
     const variation = Math.round((seed - Math.floor(seed)) * 17) - 8;
     return { ...axis, value: Math.max(35, Math.min(99, base + variation)) };
