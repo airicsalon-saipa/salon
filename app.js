@@ -110,7 +110,7 @@ const LEVELS = {
 };
 const KEEPER_VALUES = [null, 'goalkeeper'];
 const KEEPER_TAG_SCHEMA_VERSION = 1;
-const PLAYER_RANK_TAGS_VERSION = 6;
+const PLAYER_RANK_TAGS_VERSION = 7;
 const ROSTER_TAG_UPDATES_VERSION = 1;
 const GOALKEEPER_POWER_78_IDS = [9, 16, 21, 24];
 const LEVEL_VALUES = ['A', 'B', 'C', 'D', 'E'];
@@ -124,7 +124,7 @@ const PROFILE_AXES = [
 ];
 const RANK_BASE_SCORE = { A: 88, B: 78, C: 68, D: 58, E: 48 };
 // Cutoffs are the midpoints between rank base scores, so each score maps to its nearest rank.
-const rankForOverallScore = (score) => (score >= 83 ? 'A' : score >= 73 ? 'B' : score >= 63 ? 'C' : score >= 53 ? 'D' : 'E');
+const rankForOverallScore = (score) => (score >= 83 ? 'A' : score >= 73 ? 'B' : score >= 65 ? 'C' : score >= 53 ? 'D' : 'E');
 const UPDATED_PLAYER_RANKS = Object.fromEntries(
   PLAYERS.filter((player) => Number.isFinite(player.overallScore))
     .map((player) => [player.id, rankForOverallScore(player.overallScore)]),
