@@ -58,7 +58,7 @@ const GALLERY_SESSIONS = [
     ['video', 'Goal2.mp4', 'images/gallery/s02-goal2.svg'],
   ] },
   { hall: 'سالن ورزشی قائم (چیتگر)', date: '۷ آذر ۱۴۰۵', number: 3, media: [
-    ['photo', 'main.jpg', 'images/gallery/s03-01.webp'], ['photo', '1-خواب جواد.jpg', 'images/gallery/s03-02.webp'], ['video', '2-فعالینیو.mp4', 'images/gallery/s03-03.webp'],
+    ['photo', 'main.jpg', 'images/gallery/s03-01.webp'], ['video', '2-فعالینیو.mp4', 'images/gallery/s03-03.webp'],
     ['photo', '3-sad majid.png', 'images/gallery/s03-04.webp'], ['video', '4-واکنش محسن.mp4', 'images/gallery/s03-05.webp'], ['video', '5-پنالتی-آرین.mp4', 'images/gallery/s03-06.webp'],
     ['video', '6-گل جواد.mp4', 'images/gallery/s03-07.webp'], ['video', '6-مسعود.mp4', 'images/gallery/s03-08.webp'], ['video', '7-شریف3.mp4', 'images/gallery/s03-09.webp'],
     ['video', '8-شریف رونالدو.mp4', 'images/gallery/s03-10.webp'], ['video', '9-سر رونالدو.mp4', 'images/gallery/s03-11.webp'], ['video', '10-فوق واکنش مجتبی.mp4', 'images/gallery/s03-12.webp'],
