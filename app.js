@@ -27,7 +27,7 @@ const RESERVED_SESSIONS = [
   { number: 3, hall: 'سالن ورزشی قائم (چیتگر)', date: '۷ آذر ۱۴۰۵', time: '۱۷ تا ۱۸:۳۰', status: 'برگزار شده', image: 'Reserved/3/7LVqzyrSLNad5tSiuPhpxZpzpfHktuyMy4zN3gCB.jpg' },
   { number: 4, hall: 'سالن چند منظوره سلیمی جهرمی تهران', date: '۱۵ آذر ۱۴۰۵', time: '۱۸:۳۰ تا ۲۰', status: 'برگزار شده', image: 'Reserved/4/img-7420-8bf6a464.jpg' },
   { number: 5, hall: 'سالن چند منظوره شهدای دانش تهران', date: '۲۳ آذر ۱۴۰۵', time: '۱۷:۳۰ تا ۱۹', status: 'برگزار شده', image: 'Reserved/5/main.jpg' },
-  { number: 6, hall: 'سالن چند منظوره شهدای دانش تهران', date: '۳۰ آذر ۱۴۰۵', time: '۱۷:۳۰ تا ۱۹', status: 'برگزار خواهد شد', image: 'Reserved/5/main.jpg' },
+  { number: 6, hall: 'سالن چند منظوره شهدای دانش تهران', date: '۱ دی ۱۴۰۵', time: '۱۷:۳۰ تا ۱۹', status: 'برگزار خواهد شد', image: 'Reserved/5/main.jpg' },
 ];
 const DEFAULT_NEWS = [
   { id: 'session-five-lineups', section: 'session-5', sectionTitle: 'اخبار سانس پنجم · سالن چند منظوره شهدای دانش تهران · ۲۳ آذر', title: 'معرفی ترکیب سه تیم سانس پنجم', body: 'ترکیب تیم‌های سانس پنجم: تیم ۱ با لباس قرمز، تیم ۲ با لباس مشکی و تیم ۳ با لباس سفید.', images: ['news/session-5/team1-red.png', 'news/session-5/team2-black.png', 'news/session-5/team3-white.png'] },
